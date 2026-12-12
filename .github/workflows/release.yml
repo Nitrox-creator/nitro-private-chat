@@ -119,14 +119,16 @@ jobs:
       - name: Build unsigned iOS archive
         run: |
           cd ios/App
-          pod install
           xcodebuild \
             -workspace App.xcworkspace \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             -archivePath $RUNNER_TEMP/NitroAI.xcarchive \
             archive CODE_SIGNING_ALLOWED=NO AD_HOC_CODE_SIGNING_ALLOWED=YES
+          test -d "$RUNNER_TEMP/NitroAI.xcarchive/Products/Applications/App.app"
           mkdir -p $RUNNER_TEMP/Payload
           cp -R "$RUNNER_TEMP/NitroAI.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/Payload/App.app"
           cd $RUNNER_TEMP
