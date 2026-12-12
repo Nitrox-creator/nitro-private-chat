@@ -72,85 +72,96 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
+ :root {
+  --radius: 0.5rem;
+  --background: oklch(0.16 0.005 270);
+  --foreground: oklch(0.94 0.004 270);
+  --card: oklch(0.205 0.006 270);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.22 0.006 270);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.62 0.22 260);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.25 0.008 270);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.22 0.006 270);
+  --muted-foreground: oklch(0.65 0.013 270);
+  --accent: oklch(0.28 0.012 270);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.68 0.18 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.29 0.008 270);
+  --input: var(--border);
+  --ring: var(--primary);
+  --sidebar: oklch(0.135 0.004 270);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(0.255 0.007 270);
+  --sidebar-ring: var(--primary);
+  --success: oklch(0.76 0.15 160);
+  --violet: oklch(0.72 0.17 305);
+  --amber: oklch(0.8 0.15 80);
+  --shadow-soft: 0 12px 50px oklch(0 0 0 / 0.15);
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
 }
-
+@theme inline {
+  --font-sans: 'Manrope', sans-serif;
+  --color-success: var(--success);
+  --color-violet: var(--violet);
+  --color-amber: var(--amber);
+}
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-  }
+  * { border-color: var(--border); letter-spacing: 0; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+  button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
 }
+.nitro-shell { display:flex; height:100dvh; overflow:hidden; }
+.nitro-sidebar { width:260px; flex-shrink:0; background:var(--sidebar); border-right:1px solid var(--sidebar-border); display:flex; flex-direction:column; padding:28px 18px 16px; }
+.nitro-logo { display:flex; align-items:center; gap:10px; font-size:23px; font-weight:800; }
+.nitro-mark { color:var(--primary); width:36px; height:36px; }
+.nitro-nav { display:flex; flex-direction:column; gap:5px; margin-top:23px; }
+.nitro-nav a { display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:6px; font-size:13px; color:var(--muted-foreground); transition:background .2s, color .2s; }
+.nitro-nav a:hover, .nitro-nav a.active { background:var(--secondary); color:var(--foreground); }
+.nitro-nav a.active svg { color:var(--primary); }
+.nitro-main { min-width:0; flex:1; display:flex; flex-direction:column; }
+.nitro-header { height:80px; flex-shrink:0; padding:0 35px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
+.chat-home { flex:1; overflow:auto; display:flex; flex-direction:column; }
+.chat-welcome { width:100%; max-width:820px; margin:auto; padding:40px 30px 18px; text-align:center; }
+.chat-welcome h1 { font-size:38px; line-height:1.25; font-weight:650; margin:25px 0 10px; }
+.chat-welcome .nitro-mark { width:66px; height:66px; margin:auto; }
+.chat-suggestions { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; margin-top:44px; }
+.chat-suggestion { text-align:left; min-height:145px; padding:20px 17px; border:1px solid var(--border); border-radius:8px; background:var(--card); transition:transform .2s, border-color .2s; }
+.chat-suggestion:hover { transform:translateY(-3px); border-color:var(--primary); }
+.chat-suggestion h3 { font-size:13px; font-weight:650; margin:15px 0 7px; }
+.chat-suggestion p { font-size:12px; line-height:1.6; color:var(--muted-foreground); }
+.chat-compose { width:100%; max-width:840px; padding:22px 30px 15px; margin:0 auto; }
+.chat-compose [data-slot=input-group] { border-radius:12px; background:var(--card); box-shadow:var(--shadow-soft); }
+.chat-compose textarea { min-height:70px; font-size:14px; padding:20px; }
+.workspace-page { width:100%; max-width:1000px; margin:0 auto; padding:40px; overflow:auto; }
+.workspace-page h1 { font-size:29px; font-weight:650; margin-bottom:8px; }
+.page-subtitle { color:var(--muted-foreground); font-size:14px; margin-bottom:32px; }
+.empty-section { border-top:1px solid var(--border); padding:70px 20px; text-align:center; color:var(--muted-foreground); }
+.auth-form { max-width:400px; margin:35px auto; display:flex; flex-direction:column; gap:18px; }
+.auth-form input, .workspace-input { width:100%; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:11px 13px; color:var(--foreground); outline:none; }
+.auth-form input:focus, .workspace-input:focus { border-color:var(--primary); }
+.auth-form label { font-size:13px; display:flex; flex-direction:column; gap:8px; }
+.fade-in { animation:fade-in .45s ease-out; }
+@keyframes fade-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:1000px) { .chat-suggestions { grid-template-columns:repeat(2,1fr); } .nitro-sidebar { width:230px; } .chat-welcome h1 { font-size:32px; } }
+@media(max-width:700px) {
+ .nitro-sidebar { position:fixed; z-index:40; inset:0 auto 0 0; width:270px; box-shadow:var(--shadow-soft); }
+ .nitro-header { height:64px; padding:0 16px; }
+ .chat-welcome { padding:28px 20px 10px; }
+ .chat-welcome h1 { font-size:28px; margin-top:18px; }
+ .chat-welcome .nitro-mark { width:48px; height:48px; }
+ .chat-suggestions { margin-top:27px; gap:10px; }
+ .chat-suggestion { min-height:122px; padding:15px; }
+ .chat-suggestion h3 { margin:10px 0 5px; }
+ .chat-compose { padding:15px 16px 12px; }
+ .workspace-page { padding:28px 20px; }
+}
+@media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none!important; transition:none!important; } }
