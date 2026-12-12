@@ -119,9 +119,16 @@ jobs:
       - name: Build unsigned iOS archive
         run: |
           cd ios/App
-          test -d App.xcodeproj
+          if [ -d "App.xcworkspace" ]; then
+            XCODE_TARGET=(-workspace "App.xcworkspace")
+          elif [ -d "App.xcodeproj" ]; then
+            XCODE_TARGET=(-project "App.xcodeproj")
+          else
+            echo "No App.xcworkspace or App.xcodeproj found after npx cap sync ios"
+            exit 1
+          fi
           xcodebuild \
-            -project App.xcodeproj \
+            "${XCODE_TARGET[@]}" \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
