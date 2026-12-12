@@ -1,0 +1,7 @@
+import { queryOptions } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+export const conversationsQuery = (userId:string) => queryOptions({queryKey:['conversations',userId],queryFn:async()=>{const {data,error}=await supabase.from('conversations').select('*').eq('user_id',userId).order('updated_at',{ascending:false}).limit(100);if(error)throw error;return data;}});
+export const profileQuery = (userId:string) => queryOptions({queryKey:['profile',userId],queryFn:async()=>{const {data,error}=await supabase.from('profiles').select('*').eq('id',userId).single();if(error)throw error;return data;}});
+export const messagesQuery = (id:string) => queryOptions({queryKey:['messages',id],queryFn:async()=>{const {data,error}=await supabase.from('messages').select('*').eq('conversation_id',id).order('created_at',{ascending:true}).limit(500);if(error)throw error;return data;}});
+export const memoriesQuery = (userId:string) => queryOptions({queryKey:['memories',userId],queryFn:async()=>{const {data,error}=await supabase.from('memories').select('*').eq('user_id',userId).order('created_at',{ascending:false}).limit(100);if(error)throw error;return data;}});
+export const documentsQuery = (userId:string) => queryOptions({queryKey:['documents',userId],queryFn:async()=>{const {data,error}=await supabase.from('documents').select('id,filename,file_url,file_type,status,created_at').eq('user_id',userId).order('created_at',{ascending:false}).limit(100);if(error)throw error;return data;}});

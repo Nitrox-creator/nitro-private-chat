@@ -1,0 +1,11 @@
+CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public;
+ALTER TABLE public.profiles ALTER COLUMN model SET DEFAULT 'meta-llama/llama-3.3-70b-instruct';
+ALTER TABLE public.conversations ADD COLUMN generating_at timestamptz;
+CREATE TABLE public.document_chunks(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),document_id uuid NOT NULL REFERENCES public.documents(id) ON DELETE CASCADE,content text NOT NULL,embedding vector(4096) NOT NULL,position integer NOT NULL);
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.document_chunks TO authenticated;GRANT ALL ON public.document_chunks TO service_role;
+ALTER TABLE public.document_chunks ENABLE ROW LEVEL SECURITY;
+CREATE POLICY chunks_owner ON public.document_chunks FOR ALL TO authenticated USING(document_id IN (SELECT id FROM public.documents WHERE user_id=(select auth.uid()))) WITH CHECK(document_id IN (SELECT id FROM public.documents WHERE user_id=(select auth.uid())));
+CREATE INDEX chunks_document ON public.document_chunks(document_id);
+CREATE FUNCTION public.match_nitro_documents(query_embedding vector(4096)) RETURNS TABLE(document_id uuid,filename text,content text,similarity float) LANGUAGE sql STABLE SECURITY INVOKER SET search_path=public AS $$ SELECT c.document_id,d.filename,c.content,1-(c.embedding<=>query_embedding) FROM public.document_chunks c JOIN public.documents d ON d.id=c.document_id WHERE d.user_id=(select auth.uid()) AND d.status='ready' ORDER BY c.embedding<=>query_embedding LIMIT 6; $$;
+REVOKE ALL ON FUNCTION public.match_nitro_documents(vector) FROM public,anon;
+GRANT EXECUTE ON FUNCTION public.match_nitro_documents(vector) TO authenticated,service_role;

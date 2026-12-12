@@ -17,6 +17,7 @@ export type Database = {
       conversations: {
         Row: {
           created_at: string
+          generating_at: string | null
           id: string
           model: string
           title: string
@@ -26,6 +27,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          generating_at?: string | null
           id?: string
           model: string
           title?: string
@@ -34,6 +36,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          generating_at?: string | null
           id?: string
           model?: string
           title?: string
@@ -46,6 +49,39 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      document_chunks: {
+        Row: {
+          content: string
+          document_id: string
+          embedding: string
+          id: string
+          position: number
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          document_id: string
+          embedding: string
+          id?: string
+          position: number
+        }
+        Update: {
+          content?: string
+          document_id?: string
+          embedding?: string
+          id?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "document_chunks_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
             referencedColumns: ["id"]
           },
         ]
@@ -200,7 +236,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      match_nitro_documents: {
+        Args: { query_embedding: string }
+        Returns: {
+          content: string
+          document_id: string
+          filename: string
+          similarity: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
