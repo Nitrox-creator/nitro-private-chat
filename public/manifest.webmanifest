@@ -1,0 +1,18 @@
+{
+  "name": "NitroAI",
+  "short_name": "NitroAI",
+  "description": "Votre espace d’intelligence artificielle privé.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

@@ -24,3 +24,15 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Releases hors ligne
+
+Chaque tag `v*` publie automatiquement :
+
+- **Windows** : installeur NSIS et version portable
+- **macOS** : DMG et archive ZIP
+- **Android** : APK de release non signé
+- **iOS** : IPA non signé
+- **Web** : archive PWA pour installation hors ligne
+
+Les builds mobiles utilisent l’application publiée comme WebView. Les builds macOS/Windows utilisent la même application publiée dans un wrapper Electron. Une connexion reste nécessaire pour les fonctions Supabase et les modèles IA distants.
