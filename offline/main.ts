@@ -3,6 +3,7 @@ import { CreateMLCEngine, type ChatCompletionMessageParam } from "@mlc-ai/web-ll
 const MODEL_ID = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
 const STORAGE_KEY = "nitroai-offline-messages-v1";
 type LocalMessage = { role: "user" | "assistant"; content: string };
+type WebGPUProvider = { requestAdapter: () => Promise<unknown> };
 
 const loadButton = document.querySelector<HTMLButtonElement>("#load-model")!;
 const status = document.querySelector<HTMLParagraphElement>("#status")!;
@@ -47,14 +48,26 @@ try {
 }
 
 loadButton.addEventListener("click", async () => {
+  if (!window.isSecureContext) {
+    status.textContent =
+      "Cette page n’est pas dans un contexte sécurisé. Ne l’ouvrez pas en double-cliquant sur index.html : lancez le serveur indiqué dans README.txt, puis ouvrez http://localhost:8000.";
+    return;
+  }
   if (!("gpu" in navigator)) {
     status.textContent =
-      "WebGPU n’est pas disponible. Essayez un navigateur récent compatible WebGPU.";
+      "WebGPU n’est pas accessible. Chrome à jour ne suffit pas toujours : ouvrez cette page avec http://localhost:8000 et vérifiez que l’accélération graphique est activée dans Chrome (Paramètres > Système), puis redémarrez Chrome.";
     return;
   }
   loadButton.disabled = true;
   status.textContent = "Préparation du moteur local…";
   try {
+    const gpu = Reflect.get(navigator, "gpu") as WebGPUProvider | undefined;
+    const adapter = await gpu?.requestAdapter();
+    if (!adapter) {
+      status.textContent =
+        "Chrome ne trouve pas de carte graphique compatible WebGPU. Activez l’accélération graphique dans Paramètres > Système, redémarrez Chrome et mettez à jour le pilote graphique.";
+      return;
+    }
     engine = await CreateMLCEngine(MODEL_ID, {
       initProgressCallback: (report) => {
         status.textContent = `${report.text} (${Math.round(report.progress * 100)} %)`;
