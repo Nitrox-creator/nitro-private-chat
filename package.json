@@ -1,6 +1,9 @@
 {
   "name": "tanstack_start_ts",
   "private": true,
+  "version": "1.0.1",
+  "description": "Application de chat privé NitroAI",
+  "author": "Nitrox-creator",
   "main": "electron/main.js",
   "build": {
     "appId": "app.nitroai.privatechat",

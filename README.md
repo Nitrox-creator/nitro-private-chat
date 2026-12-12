@@ -36,3 +36,7 @@ Chaque tag `v*` publie automatiquement :
 - **Web** : archive PWA pour installation hors ligne
 
 Les builds mobiles utilisent l’application publiée comme WebView. Les builds macOS/Windows utilisent la même application publiée dans un wrapper Electron. Une connexion reste nécessaire pour les fonctions Supabase et les modèles IA distants.
+
+## Utiliser la version Web hors ligne
+
+Ouvrez https://nitro-private-chat.lovable.app une fois avec Internet, puis utilisez « Installer l’application » dans le menu Chrome/Edge ou « Ajouter à l’écran d’accueil » sur mobile. La PWA doit être ouverte une fois avant de couper la connexion.
