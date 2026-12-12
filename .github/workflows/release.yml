@@ -26,6 +26,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run build:offline
+      - name: Archive offline Llama chat
+        run: |
+          cp docs/OFFLINE_CHAT.md offline-dist/README.txt
+          cd offline-dist
+          zip -qr ../NitroAI-offline-chat.zip .
       - name: Archive offline web package
         run: |
           mkdir -p offline-web
@@ -35,7 +41,9 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
-          files: NitroAI-offline-web.zip
+          files: |
+            NitroAI-offline-web.zip
+            NitroAI-offline-chat.zip
           generate_release_notes: true
 
   windows:

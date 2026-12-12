@@ -1,7 +1,7 @@
 {
   "name": "tanstack_start_ts",
   "private": true,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Application de chat privé NitroAI",
   "author": "Nitrox-creator",
   "main": "electron/main.js",
@@ -34,6 +34,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "build:offline": "vite build --config vite.offline.config.ts",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "desktop:dev": "npm run build && electron ./electron/main.js",
@@ -53,6 +54,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
+    "@mlc-ai/web-llm": "^0.2.89",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-aspect-ratio": "^1.1.8",

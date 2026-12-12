@@ -1,9 +1,6 @@
 import { z } from 'zod';
 export const MODELS = [
   { id: 'meta-llama/llama-3.3-70b-instruct', name: 'Llama 3.3', provider: 'Meta', description: 'Polyvalent, créatif et naturel', badge: 'Polyvalent' },
-  { id: 'deepseek/deepseek-chat-v3.1', name: 'DeepSeek V3.1', provider: 'DeepSeek', description: 'Raisonnement, code et analyse', badge: 'Raisonnement' },
-  { id: 'qwen/qwen3-235b-a22b-2507', name: 'Qwen3', provider: 'Qwen', description: 'Précision et langues du monde', badge: 'Multilingue' },
-  { id: 'mistralai/mistral-small-3.2-24b-instruct', name: 'Mistral Small 3.2', provider: 'Mistral AI', description: 'Rapide, efficace et européen', badge: 'Rapide' },
 ] as const;
 export const DEFAULT_MODEL = MODELS[0].id;
 export const EMBEDDING_MODEL = 'qwen/qwen3-embedding-8b';
