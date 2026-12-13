@@ -3,6 +3,7 @@ export const MODELS = [
   { id: 'meta-llama/llama-3.3-70b-instruct', name: 'Llama 3.3', provider: 'Meta', description: 'Polyvalent, créatif et naturel', badge: 'Polyvalent' },
 ] as const;
 export const DEFAULT_MODEL = MODELS[0].id;
+export const LLAMA_SETUP_MESSAGE = 'OpenRouter est désactivé. Le serveur Llama n’est pas encore connecté ; les réponses IA sont temporairement indisponibles.';
 export const EMBEDDING_MODEL = 'qwen/qwen3-embedding-8b';
 export const chatInputSchema = z.object({ conversationId: z.string().uuid(), content: z.string().trim().min(1).max(16000), model: z.enum(MODELS.map(m => m.id)), temperature: z.number().min(0).max(2), webSearch: z.boolean(), useDocuments: z.boolean(), useMemory: z.boolean() });
 export function pageHead(title: string, description: string) {

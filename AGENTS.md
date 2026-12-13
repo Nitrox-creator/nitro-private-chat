@@ -34,3 +34,5 @@ use the editor.
 - Use Cloud Auth and owner-scoped RLS for all private data; server model requests independently authenticate callers.
 - Keep model provider credentials in server execution only and never fabricate assistant responses.
 - Compose transcript and input with AI Elements; use semantic tokens from the global stylesheet for the dark visual system.
+
+- Keep inference disabled without a configured dedicated Llama server, with no provider fallback; reject chat and indexing before private-data mutations to preserve history and document vectors.

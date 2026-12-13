@@ -5,6 +5,7 @@ import { splitDocument } from './config';
 export const indexDocument=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid()})).handler(async({data,context})=>{
  const {supabase}=context;const {data:doc,error}=await supabase.from('documents').select('*').eq('id',data.id).eq('user_id',context.userId).single();if(error||!doc)throw new Error('Document introuvable.');
  if(doc.status==='ready')return {success:true};
+ const {requireLlamaServer}=await import('./provider.server');requireLlamaServer();
  try{const {embeddings}=await import('./provider.server');const chunks=splitDocument(doc.text_content);if(!chunks.length)throw new Error('Aucun texte extractible. Les PDF scannés nécessitent une reconnaissance de texte.');if(chunks.length>250)throw new Error('Ce document est trop long pour être indexé (300 000 caractères maximum).');
  const removed=await supabase.from('document_chunks').delete().eq('document_id',doc.id);if(removed.error)throw removed.error;
  for(let offset=0;offset<chunks.length;offset+=16){const batch=chunks.slice(offset,offset+16);const vectors=await embeddings(batch);const rows=batch.map((content,i)=>({document_id:doc.id,content,position:offset+i,embedding:JSON.stringify(vectors[i])}));const saved=await supabase.from('document_chunks').insert(rows);if(saved.error)throw saved.error;}
