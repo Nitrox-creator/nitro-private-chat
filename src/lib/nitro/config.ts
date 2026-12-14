@@ -1,10 +1,12 @@
 import { z } from 'zod';
 export const MODELS = [
-  { id: 'meta-llama/llama-3.3-70b-instruct', name: 'Llama 3.3', provider: 'Meta', description: 'Polyvalent, créatif et naturel', badge: 'Polyvalent' },
+  { id: 'meta-llama/Llama-3.3-70B-Instruct-Turbo', name: 'Llama 3.3', provider: 'Meta · DeepInfra', description: 'Polyvalent, créatif et naturel', badge: 'Polyvalent' },
 ] as const;
 export const DEFAULT_MODEL = MODELS[0].id;
-export const LLAMA_SETUP_MESSAGE = 'OpenRouter est désactivé. Le serveur Llama n’est pas encore connecté ; les réponses IA sont temporairement indisponibles.';
-export const EMBEDDING_MODEL = 'qwen/qwen3-embedding-8b';
+export const DEEPINFRA_NOTICE = 'Llama 3.3 est fourni par DeepInfra. Les contenus que vous activez sont transmis à DeepInfra pour générer les réponses.';
+export const WEB_SEARCH_MESSAGE = 'La recherche web n’est pas encore disponible avec DeepInfra.';
+export const EMBEDDING_MODEL = 'Qwen/Qwen3-Embedding-8B';
+export const EMBEDDING_DIMENSIONS = 4096;
 export const chatInputSchema = z.object({ conversationId: z.string().uuid(), content: z.string().trim().min(1).max(16000), model: z.enum(MODELS.map(m => m.id)), temperature: z.number().min(0).max(2), webSearch: z.boolean(), useDocuments: z.boolean(), useMemory: z.boolean() });
 export function pageHead(title: string, description: string) {
  return { meta: [{ title: `${title} · NitroAI` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} · NitroAI` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] };

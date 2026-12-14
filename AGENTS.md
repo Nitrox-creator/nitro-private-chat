@@ -35,4 +35,4 @@ use the editor.
 - Keep model provider credentials in server execution only and never fabricate assistant responses.
 - Compose transcript and input with AI Elements; use semantic tokens from the global stylesheet for the dark visual system.
 
-- Keep inference disabled without a configured dedicated Llama server, with no provider fallback; reject chat and indexing before private-data mutations to preserve history and document vectors.
+- Run online inference and embeddings only through the server-side DeepInfra connector, with no provider fallback; reject requests before private-data mutations when the connector is not configured.
